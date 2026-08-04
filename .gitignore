@@ -6,3 +6,4 @@ data/*.db
 out/
 .DS_Store
 .env
+*.egg-info/
