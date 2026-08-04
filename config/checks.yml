@@ -1,0 +1,54 @@
+# Citizen-developer check configuration.
+#
+# Each entry instantiates a reusable check component from the registry in
+# src/ipv_toolkit/checks/. Analysts add, remove or re-tune rows here; no
+# code change, no redeploy. `type` picks the component, `params` feed it,
+# `severity` is the score its findings carry, `scope` optionally limits it
+# to one asset class.
+
+checks:
+  - name: stale-vendor-quotes
+    type: stale_quote
+    severity: 60
+    params: {}                    # staleness windows come from ipv.yml
+
+  - name: mark-vs-consensus
+    type: deviation_vs_consensus
+    severity: 85
+    params: {}                    # tolerances come from ipv.yml
+
+  - name: vendor-dispersion-equity
+    type: dispersion_limit
+    severity: 70
+    scope: EQUITY
+    params:
+      max_dispersion_bps: 60
+
+  - name: vendor-dispersion-bonds
+    type: dispersion_limit
+    severity: 70
+    scope: CORP_BOND
+    params:
+      max_dispersion_bps: 200
+
+  - name: vendor-dispersion-exotics
+    type: dispersion_limit
+    severity: 75
+    scope: EXOTIC
+    params:
+      max_dispersion_bps: 300
+
+  - name: single-source-marks
+    type: single_source
+    severity: 80
+    params:
+      min_sources: 2
+
+  - name: level-migrations
+    type: level_migration
+    severity: 65
+    params: {}
+
+severity_bands:
+  high: 70
+  medium: 40
