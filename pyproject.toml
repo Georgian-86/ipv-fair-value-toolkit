@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ipv-toolkit"
+version = "0.1.0"
+description = "Independent Price Verification and fair value adjustment toolkit with a YAML-configured, citizen-developer check framework"
+requires-python = ">=3.9"
+dependencies = [
+    "pandas>=2.0,<2.3",
+    "numpy>=1.24",
+    "SQLAlchemy>=2.0",
+    "PyYAML>=6.0",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+app = ["streamlit>=1.32,<1.41", "matplotlib>=3.7,<3.10"]
+
+[project.scripts]
+ipv = "ipv_toolkit.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
